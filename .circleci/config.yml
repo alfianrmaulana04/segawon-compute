@@ -1,0 +1,19 @@
+version: 2.1
+jobs:
+  smoke:
+    docker:
+      - image: cimg/base:stable
+    resource_class: small
+    steps:
+      - checkout
+      - run:
+          name: Segawon smoke
+          command: |
+            echo "segawon-circleci-smoke-ok"
+            uname -a
+            nproc
+            free -h || true
+workflows:
+  smoke-workflow:
+    jobs:
+      - smoke
